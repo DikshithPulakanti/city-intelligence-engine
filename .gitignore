@@ -1,0 +1,152 @@
+# ─────────────────────────────────────────────────────────────
+#  City Intelligence Engine — .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# ── Secrets & Environment ─────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+.eggs/
+*.whl
+
+# ── Virtual Environments ──────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.hatch/
+.pyenv/
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# ── Testing & Coverage ────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+nosetests.xml
+test-results/
+
+# ── Type Checking ─────────────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+
+# ── Linting ───────────────────────────────────────────────────
+.ruff_cache/
+
+# ── MLflow ────────────────────────────────────────────────────
+mlruns/
+mlartifacts/
+
+# ── Spark ─────────────────────────────────────────────────────
+spark-warehouse/
+derby.log
+metastore_db/
+
+# ── dbt ───────────────────────────────────────────────────────
+pipeline/dbt/target/
+pipeline/dbt/dbt_packages/
+pipeline/dbt/logs/
+
+# ── Data (sample data is committed; raw/processed is not) ─────
+data/raw/
+data/processed/
+data/external/
+data/interim/
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+
+# ── Model Artifacts ───────────────────────────────────────────
+models/artifacts/
+models/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# ── Docker ────────────────────────────────────────────────────
+.docker/
+
+# ── Terraform ─────────────────────────────────────────────────
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfvars
+!infra/terraform/*.tfvars.example
+infra/terraform/.terraform.lock.hcl
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ── IDEs & Editors ────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ── Logs ──────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ── Node (Kepler.gl dashboard build artifacts) ────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+dist/
+
+# ── Misc ──────────────────────────────────────────────────────
+.cache/
+tmp/
+temp/
+.temp/
+*.tmp
+*.bak
+*.orig
