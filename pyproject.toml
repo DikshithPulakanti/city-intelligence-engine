@@ -72,6 +72,27 @@ all = [
     "city-intelligence-engine[ingestion,pipeline,models,serving,dashboard,monitoring,dev]",
 ]
 
+[tool.hatch.build.targets.wheel]
+packages = [
+    "ingestion",
+    "pipeline",
+    "models",
+    "serving",
+    "dashboard",
+    "monitoring",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "ingestion",
+    "pipeline",
+    "models",
+    "serving",
+    "dashboard",
+    "monitoring",
+    "tests",
+]
+
 [tool.hatch.envs.default]
 dependencies = ["city-intelligence-engine[all]"]
 
