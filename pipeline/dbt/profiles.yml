@@ -1,0 +1,7 @@
+city_intelligence:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../../data/city_intelligence.duckdb"
+      threads: 4

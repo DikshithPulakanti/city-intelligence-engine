@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Raw landing tables populated by the PySpark Structured Streaming consumer."
+    tables:
+      - name: complaints_311
+        description: "NYC 311 service request complaints."
+        columns:
+          - name: unique_key
+            description: "Unique identifier for each complaint."
+          - name: created_date
+          - name: complaint_type
+          - name: latitude
+          - name: longitude
+          - name: borough
+          - name: h3_cell
+            description: "H3 hex index at resolution 8 derived from lat/lon."
+
+      - name: building_permits
+        description: "NYC DOB building permit filings."
+        columns:
+          - name: job_filing_number
+            description: "Unique permit filing number."
+          - name: filing_date
+          - name: job_type
+          - name: estimated_job_costs
+          - name: h3_cell
+
+      - name: restaurant_inspections
+        description: "NYC DOH restaurant inspection records."
+        columns:
+          - name: camis
+            description: "Unique CAMIS identifier for each restaurant location."
+          - name: inspection_date
+          - name: score
+          - name: grade
+          - name: h3_cell
+
+      - name: transit_stops
+        description: "MTA transit stop data with route associations."
+        columns:
+          - name: stop_id
+          - name: stop_lat
+          - name: stop_lon
+          - name: route_ids
+            description: "JSON array of route identifiers serving this stop."
+          - name: h3_cell

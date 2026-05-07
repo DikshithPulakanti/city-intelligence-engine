@@ -1,0 +1,75 @@
+# =============================================================================
+#  City Intelligence Engine — FastAPI Inference Service
+#  Multi-stage build: builder installs deps, runtime is lean & non-root
+# =============================================================================
+
+# ── Stage 1: dependency builder ───────────────────────────────────────────────
+FROM python:3.11-slim AS builder
+
+WORKDIR /build
+
+# Install build tools needed for some native extensions
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        gcc \
+        libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy only what's needed to resolve and install serving dependencies
+COPY pyproject.toml ./
+COPY serving/ ./serving/
+
+# Install into an isolated prefix so we can copy it cleanly to the runtime stage
+RUN pip install --upgrade pip \
+ && pip install --prefix=/install --no-cache-dir -e ".[serving]"
+
+
+# ── Stage 2: runtime ──────────────────────────────────────────────────────────
+FROM python:3.11-slim AS runtime
+
+LABEL maintainer="City Intelligence Engine" \
+      description="FastAPI real-time inference service" \
+      version="0.1.0"
+
+# Runtime system deps (libpq for psycopg2, curl for health checks)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libpq5 \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create a non-root user
+RUN groupadd --gid 1001 appgroup \
+ && useradd  --uid 1001 --gid appgroup --shell /bin/bash --create-home appuser
+
+WORKDIR /app
+
+# Copy installed packages from builder
+COPY --from=builder /install /usr/local
+
+# Copy application source
+COPY --chown=appuser:appgroup serving/ ./serving/
+COPY --chown=appuser:appgroup pyproject.toml ./
+
+# Switch to non-root user
+USER appuser
+
+# Environment defaults (overridden at runtime via docker-compose / k8s)
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PORT=8000 \
+    HOST=0.0.0.0 \
+    WORKERS=1
+
+EXPOSE 8000
+
+# Health check — calls the /health endpoint every 30s
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+    CMD curl -sf http://localhost:8000/health || exit 1
+
+# Use exec form so signals (SIGTERM) are forwarded correctly
+CMD ["sh", "-c", \
+     "uvicorn serving.main:app \
+        --host $HOST \
+        --port $PORT \
+        --workers $WORKERS \
+        --no-access-log"]
